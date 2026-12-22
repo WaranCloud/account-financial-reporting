@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "odoo_series": "19.0",
+  "fork": "WaranCloud/account-financial-reporting",
+  "branch": "19.0-pl-v2",
+  "upstream_pr": {
+    "repository": "OCA/account-financial-reporting",
+    "pull_request": 1485,
+    "state": "open",
+    "head": "42e60cf5ff879ff8c884a1ea1758531acff815d7",
+    "fallback_ref": "microcom/account-financial-reporting 19.0_mig_mis_template_financial_report"
+  },
+  "repositories": {
+    "OCA/account-financial-reporting": {
+      "ref": "42e60cf5ff879ff8c884a1ea1758531acff815d7",
+      "fork_owner": "microcom",
+      "modules": [
+        "mis_template_financial_report"
+      ]
+    },
+    "OCA/mis-builder": {
+      "ref": "ed6414a11555ac4abf1d5c8f90a57b9a62e00925",
+      "modules": [
+        "mis_builder"
+      ]
+    }
+  },
+  "note": "Explicit SHAs: P&L template migration is an open PR whose source branch can move. Verify installation in Odoo 19 before production use."
+}
