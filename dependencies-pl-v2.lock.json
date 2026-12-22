@@ -23,7 +23,21 @@
       "modules": [
         "mis_builder"
       ]
+    },
+    "OCA/reporting-engine": {
+      "ref": "8f62a3d52835a88cdb0256660dcd916a7662fe99",
+      "modules": [
+        "report_xlsx"
+      ],
+      "required_by": "mis_builder"
+    },
+    "OCA/server-ux": {
+      "ref": "c3fa728084c68a8611b4bb547783123b8dc6911d",
+      "modules": [
+        "date_range"
+      ],
+      "required_by": "mis_builder"
     }
   },
-  "note": "Explicit SHAs: P&L template migration is an open PR whose source branch can move. Verify installation in Odoo 19 before production use."
+  "note": "Explicit SHAs: template migration is an open PR whose source branch can move. Transitive OCA pins recorded for reproducible assembly; standalone install not yet integration-tested."
 }
