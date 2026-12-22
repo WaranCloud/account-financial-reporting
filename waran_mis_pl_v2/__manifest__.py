@@ -5,7 +5,7 @@
 
 {
     "name": "Waran Profit & Loss V2 MIS template",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "license": "AGPL-3",
     "author": "Waran",
     "website": "https://github.com/OCA/account-financial-reporting",

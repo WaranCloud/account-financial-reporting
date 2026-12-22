@@ -4,8 +4,8 @@
          See README.rst for update handling. -->
     <data noupdate="1">
         <record id="report_pl_v2" model="mis.report">
-            <field name="name">Profit &amp; Loss V2</field>
-            <field name="description">Profit &amp; Loss V2 (explicit buckets)</field>
+            <field name="name">Profit &amp; Loss (V2)</field>
+            <field name="description">Profit &amp; Loss statement</field>
             <field
                 name="style_id"
                 ref="mis_template_financial_report.style_default"
@@ -52,7 +52,7 @@
 
         <record id="kpi_opex" model="mis.report.kpi">
             <field name="name">opex</field>
-            <field name="description">Operating expenses (incl. depreciation)</field>
+            <field name="description">Operating expenses (OpEx)</field>
             <field
                 name="expression"
             >balp[('account_type', 'in', ('expense', 'expense_depreciation', 'expense_other')), ('waran_pl_v2_bucket', '=', False)][] + balp[('waran_pl_v2_bucket', '=', 'opex')][]</field>
@@ -91,7 +91,7 @@
 
         <record id="kpi_ebit" model="mis.report.kpi">
             <field name="name">ebit</field>
-            <field name="description">EBIT</field>
+            <field name="description">Operating profit (EBIT)</field>
             <field
                 name="expression"
             >gross_profit - opex + other_op_income - other_op_expense</field>
@@ -171,7 +171,7 @@
 
         <record id="kpi_net_profit" model="mis.report.kpi">
             <field name="name">net_profit</field>
-            <field name="description">Net profit</field>
+            <field name="description">Net profit / loss</field>
             <field name="expression">profit_before_tax - income_tax</field>
             <field name="style_id" ref="mis_template_financial_report.style_header" />
             <field name="type">num</field>

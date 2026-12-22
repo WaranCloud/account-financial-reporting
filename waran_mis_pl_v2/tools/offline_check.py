@@ -118,7 +118,7 @@ def _load_kpis():
             kpis[fields["name"]] = fields["expression"]
     require(len(reports) == 1, "expected exactly one new MIS report")
     require(reports[0][0] == "report_pl_v2", "new report id must be report_pl_v2")
-    require(reports[0][1].get("name") == "Profit & Loss V2", "unexpected report name")
+    require(reports[0][1].get("name") == "Profit & Loss (V2)", "unexpected report name")
     require(set(kpis) == EXPECTED_KPIS, f"unexpected KPI set: {sorted(kpis)}")
     return kpis
 

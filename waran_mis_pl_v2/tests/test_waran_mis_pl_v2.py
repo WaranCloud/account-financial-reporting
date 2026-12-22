@@ -10,16 +10,16 @@ LABELS = {
     "revenue": "Revenue",
     "cogs": "Cost of goods sold",
     "gross_profit": "Gross profit",
-    "opex": "Operating expenses (incl. depreciation)",
+    "opex": "Operating expenses (OpEx)",
     "other_op_income": "Other operating income",
     "other_op_expense": "Other operating expenses",
-    "ebit": "EBIT",
+    "ebit": "Operating profit (EBIT)",
     "interest_income": "Interest income",
     "interest_expense": "Interest expense",
     "other_nonop": "Other non-operating gains/(losses)",
     "profit_before_tax": "Profit before tax",
     "income_tax": "Income tax",
-    "net_profit": "Net profit",
+    "net_profit": "Net profit / loss",
 }
 
 

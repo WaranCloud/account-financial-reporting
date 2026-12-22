@@ -2,7 +2,7 @@
 Waran Profit & Loss V2 MIS template
 ===============================================
 
-This addon adds a distinct **Profit & Loss V2** MIS report template. It
+This addon adds a distinct **Profit & Loss (V2)** MIS report template. It
 depends on ``account``, ``mis_builder``, and ``mis_template_financial_report``.
 It does not modify the existing Profit & Loss or Balance Sheet templates from
 ``mis_template_financial_report``.
@@ -72,14 +72,14 @@ Report layout
 -------------
 
 The template computes Revenue, Cost of goods sold, Gross profit, Operating
-expenses (including depreciation), Other operating income, Other operating
-expenses, EBIT, Interest income, Interest expense, Other non-operating
-gains/(losses), Profit before tax, Income tax, and Net profit.
+expenses (OpEx), Other operating income, Other operating expenses, Operating
+profit (EBIT), Interest income, Interest expense, Other non-operating
+gains/(losses), Profit before tax, Income tax, and Net profit / loss.
 
 No company-specific MIS instance is seeded. Create one manually:
 
 1. Go to MIS Reports and create a new MIS Report Instance.
-2. Select the report **Profit & Loss V2**.
+2. Select the report **Profit & Loss (V2)**.
 3. Add a period with fixed dates (From/To), or set an appropriate period
    configuration, so the report has a date range.
 4. Check the Target Moves setting on the instance. The MIS Builder default is
@@ -92,9 +92,13 @@ Data update handling
 The new report, KPI, and style references in ``data/mis_report.xml`` are
 loaded with ``noupdate="1"``. Upgrade of the module will therefore not
 overwrite or update them, and local edits made in the MIS Builder UI persist
-across upgrades. To adopt a later template change, update the affected KPI
-records manually (or remove/recreate the report records and upgrade, after
-checking existing MIS report instances that reference the report).
+across upgrades. The 19.0.1.0.1 upgrade ships
+``migrations/19.0.1.0.1/post-migrate.py`` to update the report title,
+description, and three KPI labels on existing installations; later template
+changes need the same treatment. To adopt a later template change manually,
+update the affected KPI records (or remove/recreate the report records and
+upgrade, after checking existing MIS report instances that reference the
+report).
 
 Tests and offline checks
 ========================
