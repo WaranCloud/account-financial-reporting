@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Template records are noupdate=1 so local edits survive module upgrade.
+         See README.rst for update handling. -->
+    <data noupdate="1">
+        <record id="report_pl_v2" model="mis.report">
+            <field name="name">Profit &amp; Loss V2</field>
+            <field name="description">Profit &amp; Loss V2 (explicit buckets)</field>
+            <field
+                name="style_id"
+                ref="mis_template_financial_report.style_default"
+            />
+        </record>
+
+        <record id="kpi_revenue" model="mis.report.kpi">
+            <field name="name">revenue</field>
+            <field name="description">Revenue</field>
+            <field
+                name="expression"
+            >-balp[('account_type', '=', 'income'), ('waran_pl_v2_bucket', '=', False)][] - balp[('waran_pl_v2_bucket', '=', 'revenue')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">0</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_cogs" model="mis.report.kpi">
+            <field name="name">cogs</field>
+            <field name="description">Cost of goods sold</field>
+            <field
+                name="expression"
+            >balp[('account_type', '=', 'expense_direct_cost'), ('waran_pl_v2_bucket', '=', False)][] + balp[('waran_pl_v2_bucket', '=', 'cogs')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">10</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_gross_profit" model="mis.report.kpi">
+            <field name="name">gross_profit</field>
+            <field name="description">Gross profit</field>
+            <field name="expression">revenue - cogs</field>
+            <field name="style_id" ref="mis_template_financial_report.style_header" />
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">20</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_opex" model="mis.report.kpi">
+            <field name="name">opex</field>
+            <field name="description">Operating expenses (incl. depreciation)</field>
+            <field
+                name="expression"
+            >balp[('account_type', 'in', ('expense', 'expense_depreciation', 'expense_other')), ('waran_pl_v2_bucket', '=', False)][] + balp[('waran_pl_v2_bucket', '=', 'opex')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">30</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_other_op_income" model="mis.report.kpi">
+            <field name="name">other_op_income</field>
+            <field name="description">Other operating income</field>
+            <field
+                name="expression"
+            >-balp[('account_type', '=', 'income_other'), ('waran_pl_v2_bucket', '=', False)][] - balp[('waran_pl_v2_bucket', '=', 'other_op_income')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">40</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_other_op_expense" model="mis.report.kpi">
+            <field name="name">other_op_expense</field>
+            <field name="description">Other operating expenses</field>
+            <field
+                name="expression"
+            >balp[('waran_pl_v2_bucket', '=', 'other_op_expense')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">50</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_ebit" model="mis.report.kpi">
+            <field name="name">ebit</field>
+            <field name="description">EBIT</field>
+            <field
+                name="expression"
+            >gross_profit - opex + other_op_income - other_op_expense</field>
+            <field name="style_id" ref="mis_template_financial_report.style_header" />
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">60</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_interest_income" model="mis.report.kpi">
+            <field name="name">interest_income</field>
+            <field name="description">Interest income</field>
+            <field
+                name="expression"
+            >-balp[('waran_pl_v2_bucket', '=', 'interest_income')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">70</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_interest_expense" model="mis.report.kpi">
+            <field name="name">interest_expense</field>
+            <field name="description">Interest expense</field>
+            <field
+                name="expression"
+            >balp[('waran_pl_v2_bucket', '=', 'interest_expense')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">80</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_other_nonop" model="mis.report.kpi">
+            <field name="name">other_nonop</field>
+            <field name="description">Other non-operating gains/(losses)</field>
+            <field
+                name="expression"
+            >-balp[('waran_pl_v2_bucket', '=', 'other_nonop')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">90</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_profit_before_tax" model="mis.report.kpi">
+            <field name="name">profit_before_tax</field>
+            <field name="description">Profit before tax</field>
+            <field
+                name="expression"
+            >ebit + interest_income - interest_expense + other_nonop</field>
+            <field name="style_id" ref="mis_template_financial_report.style_header" />
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">100</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_income_tax" model="mis.report.kpi">
+            <field name="name">income_tax</field>
+            <field name="description">Income tax</field>
+            <field
+                name="expression"
+            >balp[('waran_pl_v2_bucket', '=', 'income_tax')][]</field>
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">110</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+
+        <record id="kpi_net_profit" model="mis.report.kpi">
+            <field name="name">net_profit</field>
+            <field name="description">Net profit</field>
+            <field name="expression">profit_before_tax - income_tax</field>
+            <field name="style_id" ref="mis_template_financial_report.style_header" />
+            <field name="type">num</field>
+            <field name="compare_method">diff</field>
+            <field name="accumulation_method">sum</field>
+            <field name="sequence">120</field>
+            <field name="report_id" ref="report_pl_v2" />
+        </record>
+    </data>
+</odoo>
